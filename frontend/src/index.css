@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-pitch text-chalk font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(242, 169, 59, 0.08), transparent),
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-flood;
+  }
+}
+
+@layer components {
+  /* The signature element: a digital scoreboard readout used for every live score. */
+  .scoreboard {
+    @apply font-score tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .panel {
+    @apply bg-pitch-panel border border-pitch-line rounded-lg;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .pill-live {
+    @apply bg-wicket/15 text-wicket;
+  }
+
+  .pill-live::before {
+    content: "";
+    @apply w-1.5 h-1.5 rounded-full bg-wicket animate-pulse;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-sage hover:text-chalk transition-colors;
+  }
+
+  .nav-link-active {
+    @apply text-flood;
+  }
+
+  .tab-btn {
+    @apply px-4 py-2 text-sm font-medium text-sage border-b-2 border-transparent hover:text-chalk transition-colors whitespace-nowrap;
+  }
+
+  .tab-btn-active {
+    @apply text-flood border-flood;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
