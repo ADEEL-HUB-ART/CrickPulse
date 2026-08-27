@@ -8,6 +8,9 @@ router = APIRouter(prefix="/api/matches", tags=["matches"])
 
 @router.get("/recent")
 async def matches_recent():
+    """
+    Get recent matches.
+    """
     return await cached_call("live", "matches:recent", cricbuzz_client.matches_recent)
 
 
